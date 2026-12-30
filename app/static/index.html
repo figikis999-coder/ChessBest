@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<title>ChessBest — шахматы онлайн</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">♞</div>
+    <div>
+      <b>CHESSBEST</b>
+      <small>ТВОЙ МИР ШАХМАТ</small>
+    </div>
+  </div>
+  <div class="user-area">
+    <span id="connection">● Подключение</span>
+    <small id="userLabel">Игрок</small>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="panel home-panel">
+  <div class="hero">
+    <div class="hero-label">♛ ШАХМАТНАЯ ПЛАТФОРМА</div>
+    <h1>Твой следующий<br><span>ход к победе.</span></h1>
+    <p>Играй, развивайся и побеждай. Твой шахматный мир начинается здесь.</p>
+    <div class="hero-knight">♞</div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Начать игру</h2>
+    <span>ВЫБЕРИ РЕЖИМ</span>
+  </div>
+
+  <button id="computer" class="mode-card">
+    <span class="mode-icon">♟</span>
+    <span class="mode-text">
+      <b>Игра с компьютером</b>
+      <small>Тренируйся против искусственного интеллекта</small>
+    </span>
+    <span class="mode-arrow">›</span>
+  </button>
+
+  <button id="find" class="mode-card">
+    <span class="mode-icon">⚔</span>
+    <span class="mode-text">
+      <b>Найти соперника</b>
+      <small>Сразись с реальным игроком</small>
+    </span>
+    <span class="mode-arrow">›</span>
+  </button>
+
+  <button id="create" class="mode-card">
+    <span class="mode-icon">♜</span>
+    <span class="mode-text">
+      <b>Создать комнату</b>
+      <small>Пригласи друга на партию</small>
+    </span>
+    <span class="mode-arrow">›</span>
+  </button>
+
+  <div class="join-box">
+    <div>
+      <b>Есть код приглашения?</b>
+      <small>Введи его, чтобы присоединиться к партии</small>
+    </div>
+    <div class="joinrow">
+      <input id="roomCode" placeholder="КОД КОМНАТЫ" autocomplete="off">
+      <button id="join">Войти</button>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Твой шахматный путь</h2>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span>♛</span>
+      <b>Развивайся</b>
+      <small>Становись сильнее с каждой партией</small>
+    </div>
+    <div class="feature-card">
+      <span>♜</span>
+      <b>Побеждай</b>
+      <small>Проверяй свои навыки в игре</small>
+    </div>
+    <div class="feature-card">
+      <span>♞</span>
+      <b>Тренируйся</b>
+      <small>Оттачивай шахматное мастерство</small>
+    </div>
+    <div class="feature-card">
+      <span>♝</span>
+      <b>Изучай</b>
+      <small>Открывай новые стратегии</small>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="panel game-panel hidden">
+  <div class="gamebar">
+    <button id="back" class="secondary">← Меню</button>
+    <b id="gameTitle">Шахматная партия</b>
+    <button id="flip" class="secondary">↻</button>
+  </div>
+
+  <div class="opponent" id="opponent">Соперник</div>
+
+  <div id="board" aria-label="Шахматная доска"></div>
+
+  <div class="opponent" id="player">Вы</div>
+
+  <div class="gameinfo">
+    <b id="gameStatus">Ваш ход</b>
+    <span id="fen"></span>
+  </div>
+
+  <div class="actions">
+    <button id="undo" class="secondary">Отменить</button>
+    <button id="restart" class="secondary">Заново</button>
+    <button id="resign" class="danger">Сдаться</button>
+  </div>
+
+  <div id="moves" class="moves"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">♞ CHESSBEST</div>
+  <small>Шахматы объединяют. Победа начинается с первого хода.</small>
+</footer>
+
+<script type="module" src="/static/app.js?v=2"></script>
+</body>
+</html>

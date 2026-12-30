@@ -1,0 +1,23 @@
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+
+# Временные файлы
+.test_tmp/
+*.log
+run-log.txt
+
+# Резервные копии
+backup_*/
+*.backup
+*.board_backup
+*.before_*
