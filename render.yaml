@@ -4,15 +4,17 @@ services:
     runtime: python
     plan: free
     region: frankfurt
-    buildCommand: pip install -r requirements.txt
+    buildCommand: apt-get update && apt-get install -y stockfish && pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
       - key: RUN_TELEGRAM_BOT
-        value: "0"
+        value: "1"
       - key: STOCKFISH_PATH
-        value: stockfish
+        value: /usr/games/stockfish
+      - key: WEBAPP_URL
+        value: https://chessbest.onrender.com
       - key: BOT_TOKEN
         sync: false
       - key: DATABASE_URL
